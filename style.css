@@ -1,0 +1,65 @@
+/* AUTUMN LEAVES */
+
+.autumn-leaf {
+    position: fixed !important;
+
+    top: 0 !important;
+    left: 0 !important;
+
+    z-index: 999999 !important;
+
+    display: block;
+    pointer-events: none;
+
+    will-change: transform;
+
+    animation-name: autumnFall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes autumnFall {
+    0% {
+        transform:
+            translate3d(var(--startX), -60px, 0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    30% {
+        transform:
+            translate3d(
+                calc(var(--startX) + var(--wind) * 0.3),
+                30vh,
+                0
+            )
+            rotate(180deg);
+    }
+
+    60% {
+        transform:
+            translate3d(
+                calc(var(--startX) + var(--wind) * 0.7),
+                60vh,
+                0
+            )
+            rotate(450deg);
+    }
+
+    100% {
+        transform:
+            translate3d(
+                calc(var(--startX) + var(--wind)),
+                110vh,
+                0
+            )
+            rotate(var(--rotate));
+
+        opacity: 0;
+    }
+}
